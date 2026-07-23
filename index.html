@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Blue Sunset — Para Nizzi</title>
+  
+  <!-- Tipografías elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="sky-sunset">
+
+  <!-- CAPA DE ESCENARIO ANIMADO (PLAYA Y PALMERAS) -->
+  <div class="beach-stage">
+    <!-- Cielo animado por CSS -->
+    <div class="sky-gradient"></div>
+
+    <!-- Sol / Luna animados -->
+    <div class="celestial-body"></div>
+
+    <!-- Canvas para estrellas cuando anochece -->
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- Olas del mar animadas -->
+    <div class="ocean">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+    </div>
+
+    <!-- Silueta de Palmeras animadas con brisa -->
+    <div class="palms-container">
+      <svg class="palm palm-left" viewBox="0 0 100 120">
+        <path d="M 10 120 Q 25 80 40 40" stroke="#050b14" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- Hojas -->
+        <path class="leaf" d="M 40 40 Q 10 30 0 45" stroke="#050b14" stroke-width="4" fill="none"/>
+        <path class="leaf" d="M 40 40 Q 20 15 10 20" stroke="#050b14" stroke-width="4" fill="none"/>
+        <path class="leaf" d="M 40 40 Q 40 10 50 15" stroke="#050b14" stroke-width="4" fill="none"/>
+        <path class="leaf" d="M 40 40 Q 65 20 70 35" stroke="#050b14" stroke-width="4" fill="none"/>
+        <path class="leaf" d="M 40 40 Q 60 45 65 60" stroke="#050b14" stroke-width="4" fill="none"/>
+      </svg>
+
+      <svg class="palm palm-right" viewBox="0 0 100 120">
+        <path d="M 90 120 Q 75 75 60 35" stroke="#050b14" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <!-- Hojas -->
+        <path class="leaf" d="M 60 35 Q 35 15 30 30" stroke="#050b14" stroke-width="4" fill="none"/>
+        <path class="leaf" d="M 60 35 Q 55 5 65 10" stroke="#050b14" stroke-width="4" fill="none"/>
+        <path class="leaf" d="M 60 35 Q 85 10 95 25" stroke="#050b14" stroke-width="4" fill="none"/>
+        <path class="leaf" d="M 60 35 Q 90 35 100 50" stroke="#050b14" stroke-width="4" fill="none"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Audio preparado -->
+  <audio id="bg-music" src="audio/muelle-de-san-blas.mp3" preload="auto" loop></audio>
+
+  <!-- PANTALLA DE CARGA -->
+  <div id="loader" class="loader-screen">
+    <div class="loader-content">
+      <h1 class="glow-title">ANOCHESE</h1>
+      <p class="loader-sub">Para Nizzi</p>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL DE CAPÍTULOS -->
+  <main id="app">
+
+    <!-- CAPÍTULO I: LA ESPERA -->
+    <section id="chapter-1" class="chapter active">
+      <div class="chapter-content fade-in-up">
+        <span class="chapter-number">Capítulo I</span>
+        <h2 class="chapter-title">La Espera</h2>
+        <blockquote class="quote">
+          "Antes del atardecer existe un momento...<br>una espera donde todo comienza."
+        </blockquote>
+        <button id="btn-start" class="btn-cinematic">Comenzar viaje</button>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO II: EL COMIENZO -->
+    <section id="chapter-2" class="chapter hidden">
+      <div class="chapter-content dialogue-box">
+        <span class="chapter-number">Capítulo II</span>
+        <h2 class="chapter-title">El Comienzo</h2>
+        <div id="story-text" class="text-stream"></div>
+        <button id="btn-next-2" class="btn-cinematic hidden">Continuar</button>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO III: JUEGO -->
+    <section id="chapter-3" class="chapter hidden">
+      <div class="chapter-content wide">
+        <span class="chapter-number">Capítulo III</span>
+        <h2 class="chapter-title">Bajo el Crepúsculo</h2>
+        <p class="game-instruction">
+          Ayuda a <strong>Panterita 🐰</strong>, <strong>Alenar 🐱</strong> y <strong>Roxana 🐼</strong> a juntarse recolectando destellos.
+        </p>
+        
+        <div class="game-container">
+          <div class="game-hud">
+            <span>Puntos: <strong id="score">0</strong> / 5</span>
+            <span>Tiempo: <strong id="timer">20</strong>s</span>
+          </div>
+          <div id="game-canvas-wrapper">
+            <div id="game-arena"></div>
+          </div>
+        </div>
+
+        <button id="btn-skip-game" class="btn-subtle">Saltar minijuego</button>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO IV: CARTA -->
+    <section id="chapter-4" class="chapter hidden">
+      <div class="chapter-content">
+        <span class="chapter-number">Capítulo IV</span>
+        <div class="letter-wrapper">
+          <div class="letter-paper">
+            <h3 class="letter-header">Para Nizzi</h3>
+            <div id="letter-content" class="letter-body"></div>
+            <p class="letter-signature">Con todo mi cariño,</p>
+          </div>
+        </div>
+        <button id="btn-next-4" class="btn-cinematic hidden">Avanzar al final</button>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO V: LA NOCHE AZUL -->
+    <section id="chapter-5" class="chapter hidden">
+      <div class="chapter-content fade-in-up">
+        <span class="chapter-number">Capítulo V</span>
+        <h2 class="chapter-title">Noche Azul</h2>
+        <p class="sunset-text">
+          La historia que hemos escrito es super linda... Y falta mucho por escribir
+        </p>
+        <button id="btn-epilogue" class="btn-cinematic">Ver epílogo</button>
+      </div>
+    </section>
+
+   <!-- EPÍLOGO CON BARCO Y MASCOTAS -->
+<section id="epilogue" class="chapter hidden">
+  <div class="chapter-content center-focus">
+    
+    <!-- Ilustración del Barco con Panterita, Alenar y Roxana -->
+    <div class="boat-wrapper">
+      <svg class="boat-svg" viewBox="0 0 200 120">
+        <!-- Casco del barco -->
+        <path d="M 30 75 L 170 75 L 145 105 L 55 105 Z" fill="#334155" stroke="#f8fafc" stroke-width="3"/>
+        <!-- Vela -->
+        <path d="M 100 20 L 100 70 L 140 70 Z" fill="#38bdf8" opacity="0.8"/>
+        <!-- Mástil -->
+        <line x1="100" y1="15" x2="100" y2="75" stroke="#f8fafc" stroke-width="3"/>
+
+        <!-- Alenar (Gatito) a la izquierda -->
+        <g transform="translate(48, 48) scale(0.35)">
+          <ellipse cx="50" cy="42" rx="34" ry="28" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+          <path d="M 28 32 L 18 8 Q 30 18 38 25 Z" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+          <path d="M 72 32 L 82 8 Q 70 18 62 25 Z" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+          <circle cx="37" cy="42" r="8" fill="#38bdf8"/>
+          <circle cx="63" cy="42" r="8" fill="#38bdf8"/>
+        </g>
+
+        <!-- Panterita (Conejito) al centro -->
+        <g transform="translate(82, 42) scale(0.35)">
+          <path d="M 32 30 C 22 -10 40 -10 42 30 Z" fill="#1e293b" stroke="#020617" stroke-width="4"/>
+          <path d="M 68 30 C 78 -10 60 -10 58 30 Z" fill="#1e293b" stroke="#020617" stroke-width="4"/>
+          <ellipse cx="50" cy="44" rx="34" ry="26" fill="#1e293b" stroke="#020617" stroke-width="4"/>
+          <path d="M 34 40 Q 40 33 44 40" stroke="#ffffff" stroke-width="4" fill="none"/>
+          <path d="M 56 40 Q 60 33 66 40" stroke="#ffffff" stroke-width="4" fill="none"/>
+        </g>
+
+        <!-- Roxana (Panda) a la derecha -->
+        <g transform="translate(116, 48) scale(0.35)">
+          <circle cx="24" cy="20" r="10" fill="#1e293b"/>
+          <circle cx="76" cy="20" r="10" fill="#1e293b"/>
+          <ellipse cx="50" cy="42" rx="34" ry="27" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+          <ellipse cx="35" cy="42" rx="9" ry="11" fill="#1e293b"/>
+          <ellipse cx="65" cy="42" rx="9" ry="11" fill="#1e293b"/>
+        </g>
+      </svg>
+    </div>
+
+    <p class="epilogue-text">
+      "Cada línea de este proyecto fue escrita pensando en ti."
+    </p>
+    <button id="btn-restart" class="btn-subtle">Revivir la experiencia</button>
+  </div>
+</section>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
